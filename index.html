@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>과학 수업자료 보관함</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --primary: #0066cc;
+    --primary-focus: #0071e3;
+    --ink: #1d1d1f;
+    --ink-80: #333333;
+    --ink-48: #7a7a7a;
+    --hairline: #e0e0e0;
+    --divider-soft: #f0f0f0;
+    --canvas: #ffffff;
+    --parchment: #f5f5f7;
+    --pearl: #fafafc;
+    --black: #000000;
+    --font: "Pretendard Variable", Pretendard, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: var(--font);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+    color: var(--ink);
+    background: var(--canvas);
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+  :focus-visible { outline: 2px solid var(--primary-focus); outline-offset: 2px; }
+
+  /* 상단 바 */
+  .global-nav {
+    background: var(--black);
+    color: #ffffff;
+    height: 44px;
+  }
+  .global-nav .inner {
+    max-width: 1020px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: -0.12px;
+  }
+  .global-nav .site-name { font-weight: 600; font-size: 14px; letter-spacing: -0.224px; }
+  .global-nav .handle { color: #cccccc; }
+
+  /* 첫 화면 */
+  .hero {
+    background: var(--canvas);
+    text-align: center;
+    padding: 80px 20px 64px;
+  }
+  .hero h1 {
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1.07;
+    letter-spacing: -0.28px;
+  }
+  .hero .lead {
+    margin-top: 17px;
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: 0.196px;
+    color: var(--ink);
+  }
+  .hero .cta-row {
+    margin-top: 32px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 22px;
+    border-radius: 9999px;
+    background: var(--primary);
+    color: #ffffff;
+    font-size: 17px;
+    line-height: 1.24;
+    letter-spacing: -0.374px;
+    transition: transform 0.12s ease;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 22px;
+    border-radius: 9999px;
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    font-size: 17px;
+    line-height: 1.24;
+    letter-spacing: -0.374px;
+    transition: transform 0.12s ease;
+  }
+  .btn-primary:active, .btn-secondary:active, .chip:active, .text-link:active { transform: scale(0.95); }
+
+  /* 따라오는 메뉴 바 */
+  .sub-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(245, 245, 247, 0.8);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .sub-nav .inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tabs { display: flex; gap: 8px; }
+  .chip {
+    min-height: 44px;
+    padding: 12px 16px;
+    border-radius: 9999px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    font-size: 17px;
+    line-height: 1;
+    letter-spacing: -0.374px;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.12s ease;
+  }
+  .chip .count { font-size: 14px; color: var(--ink-48); letter-spacing: -0.224px; }
+  .chip[aria-selected="true"] {
+    border: 2px solid var(--primary-focus);
+    padding: 11px 15px;
+    font-weight: 600;
+  }
+  .search {
+    position: relative;
+    flex: 0 1 300px;
+    min-width: 0;
+  }
+  .search svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    color: var(--ink-48);
+    pointer-events: none;
+  }
+  .search input {
+    width: 100%;
+    height: 44px;
+    padding: 12px 20px 12px 40px;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    background: var(--canvas);
+    font-family: inherit;
+    font-size: 17px;
+    letter-spacing: -0.374px;
+    color: var(--ink);
+  }
+  .search input::placeholder { color: var(--ink-48); }
+
+  /* 자료 영역 */
+  .materials {
+    background: var(--parchment);
+    padding: 64px 20px 80px;
+    min-height: 60vh;
+    scroll-margin-top: 69px;
+  }
+  .materials .inner { max-width: 980px; margin: 0 auto; }
+  .panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .panel-head h2 {
+    font-size: 40px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.28px;
+  }
+  .panel-head .meta { font-size: 14px; color: var(--ink-48); letter-spacing: -0.224px; }
+  .unit + .unit { margin-top: 48px; }
+  .unit h3 {
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.19;
+    letter-spacing: 0.231px;
+    margin-bottom: 17px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; }
+  .card-top svg { width: 36px; height: 36px; flex-shrink: 0; }
+  .badge-new {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.29;
+    letter-spacing: -0.224px;
+    color: var(--primary);
+  }
+  .card h4 {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: -0.374px;
+  }
+  .card .desc { font-size: 17px; color: var(--ink-80); }
+  .card .date { font-size: 14px; color: var(--ink-48); letter-spacing: -0.224px; }
+  .card-actions {
+    margin-top: auto;
+    padding-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    flex-wrap: wrap;
+  }
+  .card-actions .btn-primary { min-height: 40px; padding: 9px 20px; }
+  .text-link {
+    color: var(--primary);
+    font-size: 17px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    transition: transform 0.12s ease;
+  }
+  .empty {
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: 48px 24px;
+    text-align: center;
+    color: var(--ink-48);
+  }
+  .empty strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+
+  /* 아래쪽 정보 */
+  .footer {
+    background: var(--parchment);
+    border-top: 1px solid var(--hairline);
+    padding: 32px 20px 48px;
+    color: var(--ink-80);
+  }
+  .footer .inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 14px;
+    letter-spacing: -0.224px;
+  }
+  .footer .maker { font-weight: 600; color: var(--ink); }
+  .footer .updated { color: var(--ink-48); }
+
+  /* 반응형 */
+  @media (max-width: 1068px) {
+    .hero h1 { font-size: 40px; line-height: 1.1; }
+    .hero .lead { font-size: 24px; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 48px 20px 40px; }
+    .hero h1 { font-size: 34px; }
+    .hero .lead { font-size: 20px; line-height: 1.4; }
+    .sub-nav .inner { flex-direction: column; align-items: stretch; }
+    .tabs .chip { flex: 1; justify-content: center; }
+    .search { flex: 1 1 auto; }
+    .materials { padding: 40px 20px 64px; scroll-margin-top: 125px; }
+    .panel-head h2 { font-size: 28px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 419px) {
+    .hero h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+/* =========================================================
+   설정 — 처음 한 번만 고치면 됩니다
+   ---------------------------------------------------------
+   아래 따옴표 안에 구글 시트를 '웹에 게시'(CSV)해서 받은 주소를 넣으세요.
+   그다음부터는 이 파일을 고칠 필요가 없어요.
+   자료 추가: 구글 드라이브에 PDF 올리기 → 시트에 한 줄 적기 (5분쯤 뒤 사이트에 반영)
+
+   시트 첫 줄(제목 줄)은 이 순서 그대로:
+   학년 | 단원 | 제목 | 설명 | 링크 | 날짜
+   - 학년: 1 또는 2
+   - 단원: 같은 이름끼리 묶여 보여요 (비워도 됨). 시트에 적은 순서대로 보여요.
+   - 링크: 드라이브 파일의 '링크 복사' 주소
+   - 날짜: 2026-12-01 처럼. 7일 동안 NEW 표시가 붙어요.
+   ========================================================= */
+const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQLou-ENE_d6UaAUPjOCl5nVi-tG7eHWyK6BeTqadllHkLzK1WxLF-NnPjd4Mjg-J30W0CmOP_rKtfa/pub?gid=0&single=true&output=csv";
+</script>
+
+<header class="global-nav">
+  <div class="inner">
+    <span class="site-name">과학 자료실</span>
+    <span class="handle">@hyuuuun_t</span>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>과학 수업자료 보관함</h1>
+  <p class="lead">단권화 자료를 학년별로 모아 두었어요.</p>
+  <div class="cta-row">
+    <a class="btn-primary" href="#g1" data-go="1">1학년 자료</a>
+    <a class="btn-secondary" href="#g2" data-go="2">2학년 자료</a>
+  </div>
+</section>
+
+<nav class="sub-nav" aria-label="학년 선택">
+  <div class="inner">
+    <div class="tabs" role="tablist">
+      <button class="chip" role="tab" id="tab-1" aria-controls="panel" aria-selected="true" data-grade="1">1학년 <span class="count" id="count-1"></span></button>
+      <button class="chip" role="tab" id="tab-2" aria-controls="panel" aria-selected="false" data-grade="2">2학년 <span class="count" id="count-2"></span></button>
+    </div>
+    <label class="search">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5.2"/><path d="M11 11l3.5 3.5" stroke-linecap="round"/></svg>
+      <input type="search" id="search" placeholder="자료 이름 찾기" aria-label="자료 이름 찾기">
+    </label>
+  </div>
+</nav>
+
+<main class="materials" id="materials">
+  <div class="inner" id="panel" role="tabpanel"></div>
+</main>
+
+<footer class="footer">
+  <div class="inner">
+    <span class="maker">모현중학교 박현진 제작</span>
+    <span class="updated" id="updated"></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const NEW_DAYS = 7;
+  const panel = document.getElementById("panel");
+  const search = document.getElementById("search");
+  const tabs = document.querySelectorAll(".chip[data-grade]");
+  const MATERIALS = { 1: [], 2: [] };
+  let state = "loading"; // loading | ready | error | nosheet
+  let grade = location.hash === "#g2" ? "2" : "1";
+
+  const esc = (s) => String(s == null ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+
+  // CSV 한 덩어리를 줄·칸으로 나누기 (따옴표, 칸 안 줄바꿈 처리)
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = "", q = false;
+    text = text.replace(/^﻿/, "");
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (q) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; } else q = false;
+        } else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === ",") { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += c;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+
+  // 드라이브 링크에서 파일 ID 꺼내기
+  function driveId(url) {
+    const m = /\/file\/d\/([\w-]+)/.exec(url) || /[?&]id=([\w-]+)/.exec(url);
+    return m ? m[1] : null;
+  }
+  function links(url) {
+    url = (url || "").trim();
+    if (!url) return null;
+    const id = /drive\.google\.com/.test(url) ? driveId(url) : null;
+    if (id) return {
+      view: `https://drive.google.com/file/d/${id}/view`,
+      download: `https://drive.google.com/uc?export=download&id=${id}`,
+    };
+    if (/^https?:\/\//.test(url)) return { view: url, download: null };
+    return { view: encodeURI(url), download: encodeURI(url) };
+  }
+
+  const parseDate = (d) => {
+    const m = /(\d{4})\D+(\d{1,2})\D+(\d{1,2})/.exec(d || "");
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  };
+  const fmtDate = (d) => {
+    const t = parseDate(d);
+    return t ? `${t.getFullYear()}. ${t.getMonth() + 1}. ${t.getDate()}.` : "";
+  };
+  const isNew = (d) => {
+    const t = parseDate(d);
+    if (!t) return false;
+    const days = (Date.now() - t.getTime()) / 86400000;
+    return days >= 0 && days < NEW_DAYS;
+  };
+
+  const docIcon = `<svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <path d="M9 4h12l7 7v19a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" stroke="#0066cc" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M21 4v7h7" stroke="#0066cc" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M12 18h12M12 22h12M12 26h8" stroke="#0066cc" stroke-width="1.6" stroke-linecap="round"/>
+  </svg>`;
+
+  function card(it) {
+    const l = links(it.link);
+    let actions = '<span class="date">링크 준비 중</span>';
+    if (l) {
+      actions = `<a class="btn-primary" href="${esc(l.view)}" target="_blank" rel="noopener">보기</a>` +
+        (l.download ? `<a class="text-link" href="${esc(l.download)}" download="${esc(it.title)}.pdf">내려받기 ›</a>` : "");
+    }
+    return `<article class="card">
+      <div class="card-top">${docIcon}${isNew(it.date) ? '<span class="badge-new">NEW</span>' : ""}</div>
+      <h4>${esc(it.title)}</h4>
+      ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}
+      ${it.date ? `<p class="date">${esc(fmtDate(it.date))} 올림</p>` : ""}
+      <div class="card-actions">${actions}</div>
+    </article>`;
+  }
+
+  function msg(title, sub) {
+    return `<div class="empty"><strong>${title}</strong>${sub}</div>`;
+  }
+
+  function render() {
+    const all = MATERIALS[grade] || [];
+    const q = search.value.trim().toLowerCase();
+    const list = q
+      ? all.filter((it) => [it.title, it.desc, it.unit].join(" ").toLowerCase().includes(q))
+      : all;
+
+    let body = "";
+    if (state === "loading") body = msg("자료를 불러오는 중이에요.", "잠시만 기다려 주세요.");
+    else if (state === "nosheet") body = msg("아직 자료 목록이 연결되지 않았어요.", "index.html의 SHEET_CSV_URL에 시트 주소를 넣어 주세요.");
+    else if (state === "error") body = msg("자료 목록을 불러오지 못했어요.", "잠시 뒤 새로고침해 주세요.");
+    else if (!all.length) body = msg("아직 올라온 자료가 없어요.", "곧 올라올 예정이에요.");
+    else if (!list.length) body = msg(`‘${esc(search.value.trim())}’에 맞는 자료가 없어요.`, "다른 말로 찾아보세요.");
+    else {
+      const groups = [];
+      const byUnit = {};
+      list.forEach((it) => {
+        const key = it.unit || "";
+        if (!(key in byUnit)) { byUnit[key] = []; groups.push(key); }
+        byUnit[key].push(it);
+      });
+      body = groups.map((g) => `<section class="unit">
+        ${g ? `<h3>${esc(g)}</h3>` : ""}
+        <div class="grid">${byUnit[g].map(card).join("")}</div>
+      </section>`).join("");
+    }
+
+    panel.setAttribute("aria-labelledby", "tab-" + grade);
+    panel.innerHTML = `<div class="panel-head">
+        <h2>${grade}학년 자료</h2>
+        ${state === "ready" ? `<span class="meta">자료 ${all.length}개</span>` : ""}
+      </div>${body}`;
+  }
+
+  function setGrade(g, scroll) {
+    grade = String(g);
+    tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.grade === grade ? "true" : "false"));
+    history.replaceState(null, "", "#g" + grade);
+    render();
+    if (scroll) document.getElementById("materials").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function afterLoad() {
+    ["1", "2"].forEach((g) => {
+      document.getElementById("count-" + g).textContent = MATERIALS[g].length;
+    });
+    const dates = MATERIALS[1].concat(MATERIALS[2])
+      .map((it) => parseDate(it.date)).filter(Boolean).sort((a, b) => b - a);
+    if (dates.length) {
+      const d = dates[0];
+      document.getElementById("updated").textContent =
+        `마지막 업데이트 ${d.getFullYear()}. ${d.getMonth() + 1}. ${d.getDate()}.`;
+    }
+    render();
+  }
+
+  async function load() {
+    if (!SHEET_CSV_URL.trim()) { state = "nosheet"; render(); return; }
+    try {
+      const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+      const res = await fetch(SHEET_CSV_URL + sep + "t=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error(res.status);
+      const rows = parseCSV(await res.text());
+      // 제목 줄을 찾아서 칸 이름으로 위치를 정함 (칸 순서가 바뀌거나 칸이 더 있어도 괜찮게)
+      const norm = (v) => String(v || "").replace(/\s/g, "");
+      let h = rows.findIndex((r) => r.some((c) => norm(c) === "학년") && r.some((c) => norm(c) === "제목"));
+      const head = h >= 0 ? rows[h].map(norm) : [];
+      const col = (name, fallback) => { const i = head.indexOf(name); return i >= 0 ? i : fallback; };
+      const C = { grade: col("학년", 0), unit: col("단원", 1), title: col("제목", 2),
+                  desc: col("설명", 3), link: col("링크", 4), date: col("날짜", 5) };
+      const gradeOf = (v) => {
+        const t = norm(v).replace(/^중/, "").replace(/학년$/, "");
+        return t === "1" || t === "2" ? t : null;
+      };
+      rows.slice(h >= 0 ? h + 1 : 1).forEach((r) => {
+        const g = gradeOf(r[C.grade]);
+        const title = (r[C.title] || "").trim();
+        if (!g || !title) return;
+        MATERIALS[g].push({
+          unit: (r[C.unit] || "").trim(),
+          title,
+          desc: (r[C.desc] || "").trim(),
+          link: (r[C.link] || "").trim(),
+          date: (r[C.date] || "").trim(),
+        });
+      });
+      state = "ready";
+    } catch (e) {
+      state = "error";
+    }
+    afterLoad();
+  }
+
+  tabs.forEach((t) => t.addEventListener("click", () => setGrade(t.dataset.grade, false)));
+  document.querySelectorAll("[data-go]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    setGrade(a.dataset.go, true);
+  }));
+  search.addEventListener("input", render);
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#g1" || location.hash === "#g2") setGrade(location.hash.slice(2), false);
+  });
+
+  setGrade(grade, false);
+  if (location.hash === "#g1" || location.hash === "#g2") {
+    document.getElementById("materials").scrollIntoView();
+  }
+  load();
+})();
+</script>
+</body>
+</html>
